@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丸良カタログ</title>
+<meta name="apple-mobile-web-app-title" content="丸良カタログ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<style>
+body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:#f5b800;color:#151515;text-align:center}
+.w{max-width:420px;margin:0 auto;padding:28px 18px 140px}
+img.i{width:120px;height:120px;border-radius:26px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+h1{font-size:26px;margin:14px 0 4px}
+.box{background:#fff;border-radius:16px;padding:18px;margin:18px 0;text-align:left;font-size:19px;line-height:1.7}
+.box b{font-size:21px}
+.sh{display:inline-block;border:2px solid #0a7aff;color:#0a7aff;border-radius:6px;padding:0 6px;font-weight:700}
+.btn{display:block;background:#151515;color:#f5b800;font-size:20px;font-weight:700;padding:16px;border-radius:12px;text-decoration:none;margin-top:10px}
+.arr{position:fixed;left:0;right:0;bottom:8px;font-size:22px;font-weight:700;animation:b 1s infinite alternate}
+@keyframes b{to{transform:translateY(8px)}}
+small{color:#333}
+</style></head><body><div class="w">
+<img class="i" src="apple-touch-icon.png" alt="">
+<h1>丸良カタログ</h1><small id="nm"></small>
+<div class="box"><b>ホーム画面に追加する方法</b><br>
+① 画面の下の <span class="sh">共有 □↑</span> を押す<br>
+② 「ホーム画面に追加」を押す<br>
+③ 右上の「追加」を押す<br>
+<small>※ 共有が見えないときは、画面を少し下に動かすか、右下の「…」を押してください。</small></div>
+<a class="btn" id="go" href="#">今すぐカタログを開く</a>
+</div>
+<div class="arr" id="arr">↓ ここの「共有」を押す ↓</div>
+<script>
+var OPS={"01": ["阿見 勝芳", "1kquPsFZi_IXYJhLVpLE-MuGjgbbNEqWl"], "02": ["阿部 森羅", "1oghnJrI4il685NrGIcOzbXsNFWhml9CE"], "03": ["虻川 さゆり", "1SmlmdSVZq3zGw1ipePxtXSXUor3fZ7N2"], "04": ["虻川 千恵子", "1y57slaeZNioaYhYBxAXWIzZxmQPP3Hqc"], "05": ["虻川 由香", "1ouZ-aNLtqY4oPoCNUh5Si8hCvqVACC1v"], "06": ["虻川 良太郎", "1rNyPuv9i7IpHYxkPdp-W1iolk-Rz4KX8"], "07": ["安達 義秋", "188QyJ9Q3sCFVd4lBfBvjicIxwmu9VtW3"], "08": ["伊藤 大明", "1KhKR6ZX3b6PlmodZCVDwcvxhihju_z4x"], "09": ["池原 秀一", "1WI_SwmlNMedA9-fzBYrEk74scrxFdS5G"], "10": ["池上 昭二", "1zO2lh5fEcYIrE-yejHFDHLkF6LrLnNYj"], "11": ["遠藤 貴雄", "1a3q6t4BoNcH7mFuP431v6QdTHqM7CloA"], "12": ["荻原 一樹", "1D4kOi-dYBko_QjHMTsIHeaN-eMb8r_WZ"], "13": ["菊地 直毅", "1kuV2q-IpUlLIjzP9gbUEx2S7BGonEjuG"], "14": ["後藤 歩", "1etonln_8WvAqBXLR0buzMpO375nifGwP"], "15": ["佐々木 拓也", "1wCDBTFIVVbuqcr5F_GnvTacbzGI7PeuH"], "16": ["新家 幸雄", "17Bywf4BtGRRLN91pYbbSei8kefnMT_D-"], "17": ["野口 秀郎", "19QaRSf9I9WrnUZtpAiLLvKKi0xDCKFOy"], "18": ["長谷川 尊", "1LKa0w7Ubu_AeFTHpywKZHr9WVojTkZu4"], "19": ["林 幹生", "1k0qLqr-W7s6Ht_iLBFc1plBLKMcGI4Vb"], "20": ["肘井 健吾", "1SfTVFzBmydIpfZALAbIfFfEUO9edJh0H"], "21": ["平田 翔也", "1XWlXZw3q9fJVlwbvNL5AH7mLH54-qD33"], "22": ["星野 正行", "1aH_zDufFlyYcOInllbUSRSutlw1vw_TX"], "23": ["松下 泰大", "1fRCZSviM_wczq634YopvEQXs9ErOhFTS"], "24": ["棟田 透", "1uuYUTNFALoHaKfjO8DI3U3EbLBgnlTKz"], "25": ["山岸 直人", "1UfrE1VMH0RviaS-R0NcoCxfzTWT9WqzG"], "26": ["泰原 大地", "1ELbZ8lHmABkQKc_5M9rtD9Qool0RMPlD"], "27": ["薮内 泰士郎", "12FUZp0XEbXUe83gimxObXVF_cK29RiWg"], "28": ["横地 崇行", "1Q8pUNU3VXAZarzVUfxVo2mOsdHkuP6vT"]};
+var DEF="https://drive.google.com/drive/folders/1dJmiR8cRwCnrfD9EfMnec5Q7MH-c_hpU";
+var op=(location.search.match(/op=(\d+)/)||[])[1];
+if(!op){try{op=localStorage.getItem("op")}catch(e){}}
+var o=OPS[op];
+var url=o?"https://drive.google.com/drive/folders/"+o[1]:DEF;
+if(o){try{localStorage.setItem("op",op)}catch(e){}document.getElementById("nm").textContent="紹介："+o[0];}
+document.getElementById("go").href=url;
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){document.body.innerHTML='<p style="margin-top:40vh;font-size:20px">カタログを開いています…</p>';location.replace(url);}
+if(!/iPhone|iPad/.test(navigator.userAgent))document.getElementById("arr").style.display="none";
+</script></body></html>
