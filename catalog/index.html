@@ -217,4 +217,10 @@ function go(e){e.preventDefault();if(navigator.share){navigator.share({title:"�
 var cv=document.getElementById("cover"),h=cv&&cv.querySelector(".cbh");
 if(h){var a=document.createElement("a");a.href=url;a.className="shrb";a.textContent="📤 このカタログを人に教える";a.addEventListener("click",go);h.parentNode.insertBefore(a,h.nextSibling);h.style.display="none";if(cv.querySelector(".cust")){var f2=cv.querySelector(".ft2");if(f2)f2.style.fontSize=(parseFloat(getComputedStyle(f2).fontSize)*0.85)+"px";}}
 document.querySelectorAll(".tbtn").forEach(function(t){var a=document.createElement("a");a.href=url;a.className="ts";a.setAttribute("aria-label","このカタログを人に教える");a.textContent="教える";a.addEventListener("click",go);t.appendChild(a);});
+})();</script><script>(function(){/* 12/21: 表紙右下のQRを担当オペレーター専用（入力ページ /c/?op=NN）に替え、下に担当者名 */
+var N={"01": "星野 正行", "02": "安達 義秋", "03": "新家 幸雄", "04": "池上 昭二", "05": "薮内 泰士郎", "06": "横地 崇行", "07": "阿見 勝芳", "08": "平田 翔也", "09": "野口 秀郎", "10": "泰原 大地", "11": "伊藤 大明", "12": "松下 泰大", "13": "池原 秀一", "14": "肘井 健吾", "15": "後藤 歩", "16": "荻原 一樹", "17": "菊地 直毅", "18": "林 幹生", "19": "佐々木 拓也", "20": "阿部 森羅", "21": "奥 翔子", "22": "虻川 良太郎", "23": "棟田 透", "24": "山岸 直人", "25": "五十嵐 明美", "26": "遠藤 貴雄", "27": "長谷川 尊", "28": "奥山 千里", "29": "奥山 美智代", "30": "事務所", "31": "虻川 千恵子", "32": "虻川 さゆり", "33": "虻川 由香"};var op=(location.search.match(/op=(\d+)/)||[])[1];if(!op||!N[op])return;
+var cv=document.getElementById("cover"),q=cv&&cv.querySelector("img.qr");if(!q)return;
+var w=document.createElement("div");w.style.cssText="display:flex;flex-direction:column;align-items:center;flex:none";
+q.parentNode.insertBefore(w,q);w.appendChild(q);q.src="/qr/"+op+".png";q.alt="担当 "+N[op]+" の専用QRコード";q.style.imageRendering="pixelated";q.style.width=q.style.height="17.5mm";
+var c=document.createElement("div");c.style.cssText="margin-top:.6mm;font-size:6.5pt;font-weight:900;line-height:1.2;white-space:nowrap;text-align:center";c.textContent="担当 "+N[op];w.appendChild(c);
 })();</script></body></html>
