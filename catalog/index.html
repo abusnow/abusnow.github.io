@@ -195,4 +195,26 @@ var who="\n"+[cu.c,cu.p?cu.p+" 様":""].filter(Boolean).join(" "),enc=encodeURIC
 document.querySelectorAll('a[href]').forEach(function(x){var h=x.getAttribute('href');
 if(h.indexOf('line.me/R/oaMessage/')>=0){x.setAttribute('href',h+enc);}
 else if(h.indexOf('mailto:')===0&&/[?&]body=/.test(h)){x.setAttribute('href',h.replace(/([?&]body=)([^&]*)/,function(m,p,b){return p+b+enc}));}});
+})();</script><script>(function(){/* 12/21: このカタログを人に教える（入力ページ /c/?op=NN を送る＝紹介者そのまま・記録される） */
+var op=(location.search.match(/op=(\d+)/)||[])[1]||"";
+var url="https://abusnow.github.io/c/"+(op?"?op="+op:"");
+var txt="丸良興業（クレーン・ユニック）のポケットカタログです。スマホで性能表が見られます。";
+var st=document.createElement("style");
+st.textContent=".shrb{display:flex;align-items:center;justify-content:center;gap:2mm;margin:.8mm 0 0;padding:1.1mm;border-radius:1.6mm;background:#f08a00;color:#fff!important;font-weight:900;font-size:8.5pt;line-height:1.2;text-decoration:none;box-shadow:0 .5mm 0 rgba(0,0,0,.35)}.tbtn a.ts{background:#f08a00;font-size:5pt}.shm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:100}.shm>div{background:#fff;width:100%;max-width:420px;border-radius:14px 14px 0 0;padding:16px 16px 24px;display:flex;flex-direction:column;gap:10px;font-family:sans-serif}.shm a,.shm button{display:block;text-align:center;padding:14px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;border:0}@media print{.shrb,.tbtn a.ts,.shm{display:none!important}}";
+document.head.appendChild(st);
+function sheet(){
+ var m=document.createElement("div");m.className="shm";var b=document.createElement("div");m.appendChild(b);
+ var t=document.createElement("div");t.style.cssText="font-weight:900;font-size:16px;text-align:center";t.textContent="このカタログを人に教える";b.appendChild(t);
+ function add(tag,label,bg,href,fn){var a=document.createElement(tag);a.textContent=label;a.style.background=bg;if(href){a.href=href;a.target="_blank";a.rel="noopener";}if(fn)a.addEventListener("click",fn);b.appendChild(a);return a;}
+ add("a","LINEで送る","#06C755","https://line.me/R/share?text="+encodeURIComponent(txt+"\n"+url));
+ add("a","メールで送る","#1d5fbf","mailto:?subject="+encodeURIComponent("丸良興業 ポケットカタログ")+"&body="+encodeURIComponent(txt+"\n"+url));
+ var c=add("button","アドレスをコピー","#555",null,function(){var done=function(){c.textContent="コピーしました";};if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt("コピーしてください",url);});}else{prompt("コピーしてください",url);}});
+ add("button","閉じる","#999",null,function(){m.remove();});
+ m.addEventListener("click",function(e){if(e.target===m)m.remove();});
+ document.body.appendChild(m);
+}
+function go(e){e.preventDefault();if(navigator.share){navigator.share({title:"丸良興業ポケットカタログ",text:txt,url:url}).catch(function(err){if(err&&err.name!=="AbortError")sheet();});}else{sheet();}}
+var cv=document.getElementById("cover"),h=cv&&cv.querySelector(".cbh");
+if(h){var a=document.createElement("a");a.href=url;a.className="shrb";a.textContent="📤 このカタログを人に教える";a.addEventListener("click",go);h.parentNode.insertBefore(a,h.nextSibling);h.style.display="none";if(cv.querySelector(".cust")){var f2=cv.querySelector(".ft2");if(f2)f2.style.fontSize=(parseFloat(getComputedStyle(f2).fontSize)*0.85)+"px";}}
+document.querySelectorAll(".tbtn").forEach(function(t){var a=document.createElement("a");a.href=url;a.className="ts";a.setAttribute("aria-label","このカタログを人に教える");a.textContent="教える";a.addEventListener("click",go);t.appendChild(a);});
 })();</script></body></html>
