@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丸良興業ポケットカタログ</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;max-width:420px;margin:0 auto;padding:24px 16px;color:#222}
+h2{color:#1a3d7c;margin:0 0 4px}
+label{display:block;margin-top:12px;font-size:15px}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid #999;border-radius:6px}
+.btn{display:block;width:100%;box-sizing:border-box;margin-top:18px;padding:16px;font-size:20px;border:0;border-radius:10px;background:#1a3d7c;color:#fff;text-align:center;text-decoration:none}
+small{color:#666}
+</style></head><body>
+<h2>丸良興業ポケットカタログ</h2>
+<small id="intro"></small>
+<div id="first">
+<p><b>ぜひご記入ください。</b><span id="thx"></span>カタログの最新版やご案内もお届けできます。<br><small>空欄のままでもカタログは見られます。入力は初回だけで、次からは省けます。</small></p>
+<label>会社名<input id="c" autocomplete="organization"></label>
+<label>お名前<input id="p" autocomplete="name"></label>
+<label>電話番号<input id="t" type="tel" autocomplete="tel"></label>
+</div>
+<div id="again" style="display:none">
+<p><b id="who"></b> 様、いつもありがとうございます。<br><small>前回のご記入内容でお知らせします。</small></p>
+<p><small><a href="#" id="edit">内容を変える</a></small></p>
+</div>
+<a class="btn" id="go" href="/catalog/">カタログを開く</a>
+<p style="margin-top:24px"><small>丸良興業有限会社　TEL <a href="tel:0337656544">03-3765-6544</a></small></p>
+<script>
+// 12/21: 帯の出ない入力ページ。記録は Apps Script（doPost）へ送る。入力はこの端末に保存し、カタログ表紙にも出す（mccust）
+var GAS="https://script.google.com/macros/s/AKfycbywv1DOa-WqXOPNvoUGMUc4UhfMOQXtkgnRAOucK5yWD5zwl9erU0Tzwvo_uZTYv0fy/exec";
+var N={"01": "星野 正行", "02": "安達 義秋", "03": "新家 幸雄", "04": "池上 昭二", "05": "薮内 泰士郎", "06": "横地 崇行", "07": "阿見 勝芳", "08": "平田 翔也", "09": "野口 秀郎", "10": "泰原 大地", "11": "伊藤 大明", "12": "松下 泰大", "13": "池原 秀一", "14": "肘井 健吾", "15": "後藤 歩", "16": "荻原 一樹", "17": "菊地 直毅", "18": "林 幹生", "19": "佐々木 拓也", "20": "阿部 森羅", "21": "奥 翔子", "22": "虻川 良太郎", "23": "棟田 透", "24": "山岸 直人", "25": "五十嵐 明美", "26": "遠藤 貴雄", "27": "長谷川 尊", "28": "奥山 千里", "29": "奥山 美智代", "30": "事務所", "31": "虻川 千恵子", "32": "虻川 さゆり", "33": "虻川 由香"};
+function $(i){return document.getElementById(i);}
+var op=(location.search.match(/op=(\d+)/)||[])[1]||"";
+var nm=N[op];
+if(nm){$("intro").textContent="紹介："+nm;$("thx").textContent="ご紹介した担当（"+nm+"）の励みになり、";}
+$("go").href="/catalog/"+(nm?"?op="+op:"");
+var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function post(d){try{fetch(GAS,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)});}catch(e){}}
+post({a:"visit",op:op,id:id});
+var K="mccust",saved=null;
+try{saved=JSON.parse(localStorage.getItem(K)||"null");}catch(e){}
+if(saved&&(saved.c||saved.p||saved.t)){
+  $("c").value=saved.c||"";$("p").value=saved.p||"";$("t").value=saved.t||"";
+  $("who").textContent=[saved.c,saved.p].filter(Boolean).join(" ")||saved.t;
+  $("first").style.display="none";$("again").style.display="block";
+}
+$("edit").addEventListener("click",function(ev){ev.preventDefault();$("first").style.display="block";$("again").style.display="none";});
+$("go").addEventListener("click",function(){
+  var c=$("c").value.trim(),p=$("p").value.trim(),t=$("t").value.trim();
+  if(c||p||t){post({a:"save",id:id,c:c,p:p,t:t});try{localStorage.setItem(K,JSON.stringify({c:c,p:p,t:t}));}catch(e){}}
+});
+</script>
+</body></html>
