@@ -181,4 +181,18 @@ document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('h
 if(h.indexOf('line.me/R/oaMessage/')>=0){a.setAttribute('href',h+enc);}
 else if(h.indexOf('page.line.me/qju3267x')>=0){a.setAttribute('href','https://line.me/R/oaMessage/@qju3267x/?'+encodeURIComponent('【ポケットカタログ】問い合わせです。'+add));}
 else if(h.indexOf('mailto:')===0){a.setAttribute('href',/[?&]body=/.test(h)?h.replace(/([?&]body=)([^&]*)/,function(m,p,b){return p+b+enc}):h+(h.indexOf('?')<0?'?':'&')+'body='+enc);}});
+})();</script><script>(function(){/* 12/21: お客さんが記録ページで入れた会社名・お名前を表紙に出す（#cu= で受け取り、この端末に保存） */
+var K="mccust",cu=null;
+try{var m=location.hash.match(/^#cu=(.*)$/);if(m){cu=JSON.parse(decodeURIComponent(m[1]));localStorage.setItem(K,JSON.stringify(cu));history.replaceState(null,"",location.pathname+location.search);}else{cu=JSON.parse(localStorage.getItem(K)||"null");}}catch(e){}
+if(!cu||!(cu.c||cu.p))return;
+var cv=document.getElementById("cover"),ft=cv&&cv.querySelector(".ft");if(!ft)return;
+var d=document.createElement("div");d.className="cust";
+d.style.cssText="margin:-2mm 0 1.5mm;padding:1mm 2.5mm;border:.4mm solid #1a3d7c;border-radius:1.5mm;background:#fff;color:#1a3d7c;font-weight:bold;line-height:1.25;font-size:.9em";
+if(cu.c){var a=document.createElement("div");a.style.fontSize="1.15em";a.textContent=cu.c;d.appendChild(a);}
+if(cu.p){var b=document.createElement("div");b.style.fontSize="1em";b.textContent=cu.p+" 様";d.appendChild(b);}
+ft.insertBefore(d,ft.firstChild);var t1=ft.querySelector(".ft1");if(t1){t1.style.fontSize=(parseFloat(getComputedStyle(t1).fontSize)*0.8)+"px";}
+var who="\n"+[cu.c,cu.p?cu.p+" 様":""].filter(Boolean).join(" "),enc=encodeURIComponent(who);
+document.querySelectorAll('a[href]').forEach(function(x){var h=x.getAttribute('href');
+if(h.indexOf('line.me/R/oaMessage/')>=0){x.setAttribute('href',h+enc);}
+else if(h.indexOf('mailto:')===0&&/[?&]body=/.test(h)){x.setAttribute('href',h.replace(/([?&]body=)([^&]*)/,function(m,p,b){return p+b+enc}));}});
 })();</script></body></html>
