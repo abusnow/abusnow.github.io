@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>丸良興業（社員用）</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:#f5b800;color:#151515;text-align:center}
+.w{max-width:420px;margin:0 auto;padding:40px 18px}
+img{width:96px;height:96px;border-radius:22px}
+h1{font-size:24px;margin:12px 0 4px}
+input{width:100%;box-sizing:border-box;font-size:26px;text-align:center;letter-spacing:.05em;padding:14px;border:3px solid #151515;border-radius:14px;margin-top:18px;background:#fff}
+button{width:100%;background:#151515;color:#f5b800;font-size:22px;font-weight:700;padding:18px;border-radius:14px;border:0;margin-top:14px;font-family:inherit}
+button:disabled{opacity:.5}
+#m{font-size:18px;font-weight:700;min-height:1.6em;margin-top:14px;color:#a00010}
+</style></head><body><div class="w">
+<img src="/apple-touch-icon.png" alt=""><h1>オペ用カタログ</h1>
+<div>社員だけのページです。<br>合言葉は、はじめの1回だけ入れてください。</div>
+<form id="f"><input id="k" inputmode="numeric" autocomplete="off" aria-label="合言葉（数字）" placeholder="数字12けた"><button id="b">開く</button></form>
+<div id="m" role="status"></div></div>
+<script>
+(function(){
+var K="mcope",V="2026-12-25b",$=function(i){return document.getElementById(i)},bin=null;
+function msg(t){$("m").textContent=t}
+function get(){return bin||(bin=fetch("c.bin?v="+V).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(e){bin=null;throw e}))}
+function open_(k,first){
+ $("b").disabled=true;msg("読み込み中…");
+ get().then(function(b){
+  var c=crypto.subtle,s=b.slice(0,16),iv=b.slice(16,28);
+  return c.importKey("raw",new TextEncoder().encode(k),"PBKDF2",false,["deriveKey"]).then(function(m){return c.deriveKey({name:"PBKDF2",salt:s,iterations:600000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"])})
+  .then(function(key){return c.decrypt({name:"AES-GCM",iv:iv},key,b.slice(28))})
+  .then(function(p){
+   try{localStorage.setItem(K,k)}catch(e){}
+   var h=new TextDecoder().decode(p);document.open();document.write(h);document.close();
+  },function(){try{localStorage.removeItem(K)}catch(e){}$("b").disabled=false;msg(first?"":"合言葉が違います");});
+ }).catch(function(){$("b").disabled=false;msg("読み込めませんでした。電波のよい所でもう一度押してください。");});
+}
+$("f").addEventListener("submit",function(e){e.preventDefault();var k=$("k").value.normalize("NFKC").replace(/\D/g,"");if(k)open_(k,false);});
+var k=null;try{k=localStorage.getItem(K)}catch(e){}
+if(k)open_(k,true);else get().catch(function(){});
+})();
+</script></body></html>

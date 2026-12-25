@@ -29,7 +29,9 @@ small{color:#333}
 <h1>丸良カタログ</h1><small id="nm"></small>
 
 <div id="app">
-<a class="btn" id="go" href="#">カタログを開く</a>
+<a class="btn" id="go" href="#">オペ用カタログを開く</a>
+<div class="note">縮めた状態の性能表あり。お客さんには見せない・送らない</div>
+<a class="btn btn3" id="goc" href="#">お客さん用カタログを見る</a>
 <button class="btn btn2" id="send">離れたお客さんに<br>LINE・メールで送る</button>
 <button class="btn btn3" id="qrb">目の前のお客さんに<br>QRで渡す</button>
 <div id="qr" style="display:none;background:#fff;border-radius:16px;padding:14px;margin-top:12px"><img id="qri" style="width:100%;max-width:300px" alt="QR"><div class="note">お客さんのスマホのカメラで読んでもらう</div></div>
@@ -41,12 +43,12 @@ small{color:#333}
 ② 「ホーム画面に追加」を押す<br>
 ③ 右上の「追加」を押す<br>
 <small>※ 共有が見えないときは、画面を少し下に動かすか、右下の「…」を押してください。</small></div>
-<a class="btn" id="go2" href="#">今すぐカタログを開く</a>
+<a class="btn" id="go2" href="#">今すぐオペ用カタログを開く</a>
 </div>
 </div>
 <div class="arr" id="arr">↓ ここの「共有」を押す ↓</div>
 <script>
-var V="2026-12-21b";
+var V="2026-12-25b";
 try{fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
  var m=t.match(/var V="([^"]+)"/);
  if(m&&m[1]!==V){var u=location.href.replace(/[?&]_=\d+/,"");location.replace(u+(u.indexOf("?")<0?"?":"&")+"_="+Date.now());}
@@ -57,11 +59,11 @@ var DEF="https://drive.google.com/drive/folders/1dJmiR8cRwCnrfD9EfMnec5Q7MH-c_hp
 var op=(location.search.match(/op=(\d+)/)||[])[1];
 if(!op){try{op=localStorage.getItem("op")}catch(e){}}
 var o=OPS[op];
-var url="catalog/"+(o?"?op="+op:"");
+var q=o?"?op="+op:"",url="ope/"+q;
 var CU="https://abusnow.github.io/c/";
 var share=o?CU+"?op="+op:CU;
 if(o){try{localStorage.setItem("op",op)}catch(e){}document.getElementById("nm").textContent=o[0];}
-document.getElementById("go").href=url;document.getElementById("go2").href=url;
+document.getElementById("go").href=url;document.getElementById("go2").href=url;document.getElementById("goc").href="catalog/"+q;
 var msg="丸良興業のクレーン性能表カタログです。スマホでそのまま見られます。\n"+share;
 document.getElementById("send").onclick=function(){
  if(navigator.share){navigator.share({title:"丸良興業 カタログ",text:"丸良興業のクレーン性能表カタログです。スマホでそのまま見られます。",url:share}).catch(function(){});}
