@@ -20,7 +20,7 @@ button:disabled{opacity:.5}
 <div id="m" role="status"></div></div>
 <script>
 (function(){
-var K="mcp_p1",V="2026-12-30a",$=function(i){return document.getElementById(i)},bin=null;
+var K="mcp_p1",V="2026-12-30b",$=function(i){return document.getElementById(i)},bin=null;
 function msg(t){$("m").textContent=t}
 function get(){return bin||(bin=fetch("c.bin?v="+V).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(e){bin=null;throw e}))}
 function open_(k,first){
